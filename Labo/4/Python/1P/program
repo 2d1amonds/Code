@@ -6,24 +6,21 @@ COMMANDS = {"pn": PrimeNumbers, "pr": Prime, "ip": IsPrime}
 
 def main(argv):
     if len(argv) != 3 or argv[1] not in COMMANDS:
-        print("uzycie: python program {pn|pr|ip} liczba", file=sys.stderr)
-        return 1
+        print("uzycie: python program {pn|pr|ip} liczba")
+        return
 
     try:
         n = int(argv[2])
     except ValueError:
-        print("drugi argument musi byc liczba calkowita", file=sys.stderr)
-        return 1
+        print("drugi argument musi byc liczba calkowita")
+        return
 
     try:
         print(COMMANDS[argv[1]](n))
-    except ValueError as e:
-        print(f"Blad: {e}", file=sys.stderr)
-        return 1
-    return 0
-
+    except ValueError as error:
+        print(error)
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    main(sys.argv)
 
 # python program komenda liczba

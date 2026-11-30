@@ -1,6 +1,8 @@
 import math
 
 def IsPrime(n: int):
+    if n < 0:
+        raise ValueError("n musi byc >= 0")
     limit = math.isqrt(n)
     if n < 2:
         return False
@@ -23,7 +25,8 @@ def PrimeNumbers(n: int):
         s[1] = False
             
     def compute_sieve(s: list[int]):
-        for i in range(2, math.isqrt(len(s))):
+        limit = math.isqrt(len(s) + 1)
+        for i in range(2, limit):
             if s[i]:
                 j = i * i
                 while j < len(s):
@@ -36,7 +39,9 @@ def PrimeNumbers(n: int):
             if e:
                 c += 1
         return c
-    
+
+    if n <= 0:
+        raise ValueError("n musi byc > 0")
     s = []
     create_sieve(s, n)
     compute_sieve(s)
