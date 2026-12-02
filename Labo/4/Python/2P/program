@@ -21,4 +21,4 @@ def main(argv):
 if __name__ == "__main__":
     main(sys.argv)
 
-# python program [liczba ... liczba]
+# python program liczba ... liczba

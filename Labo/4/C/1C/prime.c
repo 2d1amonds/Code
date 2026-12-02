@@ -19,7 +19,7 @@ bool IsPrime(unsigned n) {
     return true;
 }
 
-static void compute_sieve(bool s[], unsigned n) {
+void compute_sieve(bool s[], unsigned n) {
     unsigned i, j;
     s[0] = false;
     s[1] = false;
@@ -33,7 +33,7 @@ static void compute_sieve(bool s[], unsigned n) {
     }
 }
 
-static unsigned count_primes(bool s[], unsigned n) {
+unsigned count_primes(bool s[], unsigned n) {
     unsigned i, c = 0;
     for (i=2; i<=n; i++) {
         if (s[i]) c++;
@@ -53,7 +53,7 @@ unsigned PrimeNumbers(unsigned n) {
     return wynik;
 }
 
-static bool IsNotDivisible(unsigned n, unsigned *primes, unsigned count) {
+bool IsNotDivisible(unsigned n, unsigned *primes, unsigned count) {
     for (unsigned i = 0; i < count; i++) {
         unsigned d = primes[i];
         if (d > n/d) {
@@ -83,6 +83,9 @@ unsigned Prime(unsigned n) {
             count += 1;
         }
         l += 2;
+        if (l > UINT_MAX - 2) {
+            return UINT_MAX;
+        }
     }
     unsigned result = primes[n - 1];
     free(primes);

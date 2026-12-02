@@ -23,8 +23,7 @@ procedure Pprogram is
 
 begin
    if Argument_Count /= 2 then
-      Put_Line (Standard_Error, "uzycie: ./pprogram {pr|pn|ip} liczba");
-      Set_Exit_Status (Failure);
+      Put_Line ("uzycie: ./pprogram {pr|pn|ip} liczba");
       return;
    end if;
 
@@ -32,14 +31,12 @@ begin
       Cmd : constant String := Argument (1);
    begin
       if Cmd /= "pn" and Cmd /= "pr" and Cmd /= "ip" then
-         Put_Line (Standard_Error, "uzycie: ./pprogram {pn|pr|ip} liczba");
-         Set_Exit_Status (Failure);
+         Put_Line ("uzycie: ./pprogram {pn|pr|ip} liczba");
          return;
       end if;
 
       if not Correct (Argument (2)) then
-         Put_Line (Standard_Error, "argument musi byc >= 0");
-         Set_Exit_Status (Failure);
+         Put_Line ("argument musi byc >= 0");
          return;
       end if;
 
@@ -47,16 +44,10 @@ begin
          n : constant Natural := Natural'Value (Argument (2));
       begin
          if Cmd = "pn" then
-            if n < 2 then
-               Put_Line (Standard_Error, "n musi byc >= 2");
-               Set_Exit_Status (Failure);
-               return;
-            end if;
             Put_Line (Text (Primes.PrimeNumbers (n)));
          elsif Cmd = "pr" then
             if n < 1 then
-               Put_Line (Standard_Error, "n musi byc >= 1");
-               Set_Exit_Status (Failure);
+               Put_Line ("n musi byc >= 1");
                return;
             end if;
             Put_Line (Text (Primes.Prime (n)));
